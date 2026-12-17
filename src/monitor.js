@@ -59,8 +59,12 @@ for (const site of config.sites) {
         url: site.url,
         device,
         fetchedAt: timestamp.toISOString(),
-        finalUrl: lhr.finalDisplayedUrl || site.url,
-        lighthouseVersion: lhr.lighthouseVersion,
+       requestedUrl: lhr.requestedUrl,
+finalUrl: lhr.finalDisplayedUrl || site.url,
+mainDocumentUrl: lhr.mainDocumentUrl,
+runtimeError: lhr.runtimeError ?? null,
+runWarnings: lhr.runWarnings ?? [],
+lighthouseVersion: lhr.lighthouseVersion,
         scores: Object.fromEntries(
           config.lighthouseCategories.map(category => [
             category,
