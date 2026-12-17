@@ -49,8 +49,11 @@ for (const site of config.sites) {
       };
 
       // Lighthouse launches and manages its own Chrome instance.
-      const audit = await lighthouse(site.url, options);
-
+const audit = await lighthouse(site.url, {
+  ...options,
+  port: undefined,
+  chromePath: process.env.CHROME_PATH
+});
       if (!audit || !audit.lhr) {
         throw new Error("Lighthouse returned no report.");
       }
