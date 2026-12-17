@@ -1,0 +1,165 @@
+{
+  "runId": "2026-12-17T13-24-18-475Z",
+  "generatedAt": "2026-12-17T13:24:18.475Z",
+  "sites": [
+    {
+      "name": "Foodtec Ordering 47284",
+      "url": "https://cwo.test.foodtec.dev/ordering/47284/menu"
+    },
+    {
+      "name": "Foodtec Ordering 284",
+      "url": "https://cwo.test.foodtec.dev/ordering/284/"
+    },
+    {
+      "name": "Foodtec Ordering 113",
+      "url": "https://cwo.test.foodtec.dev/ordering/113/"
+    }
+  ],
+  "results": [
+    {
+      "site": "Foodtec Ordering 47284",
+      "url": "https://cwo.test.foodtec.dev/ordering/47284/menu",
+      "device": "mobile",
+      "fetchedAt": "2026-12-17T13:24:18.475Z",
+      "finalUrl": "about:blank",
+      "lighthouseVersion": "12.8.2",
+      "scores": {
+        "performance": null,
+        "accessibility": null,
+        "best-practices": null,
+        "seo": null
+      },
+      "metrics": {
+        "fcp": null,
+        "lcp": null,
+        "cls": null,
+        "inp": null,
+        "tbt": null,
+        "speedIndex": null,
+        "ttfb": null
+      },
+      "opportunities": []
+    },
+    {
+      "site": "Foodtec Ordering 47284",
+      "url": "https://cwo.test.foodtec.dev/ordering/47284/menu",
+      "device": "desktop",
+      "fetchedAt": "2026-12-17T13:24:18.475Z",
+      "finalUrl": "about:blank",
+      "lighthouseVersion": "12.8.2",
+      "scores": {
+        "performance": null,
+        "accessibility": null,
+        "best-practices": null,
+        "seo": null
+      },
+      "metrics": {
+        "fcp": null,
+        "lcp": null,
+        "cls": null,
+        "inp": null,
+        "tbt": null,
+        "speedIndex": null,
+        "ttfb": null
+      },
+      "opportunities": []
+    },
+    {
+      "site": "Foodtec Ordering 284",
+      "url": "https://cwo.test.foodtec.dev/ordering/284/",
+      "device": "mobile",
+      "fetchedAt": "2026-12-17T13:24:18.475Z",
+      "finalUrl": "about:blank",
+      "lighthouseVersion": "12.8.2",
+      "scores": {
+        "performance": null,
+        "accessibility": null,
+        "best-practices": null,
+        "seo": null
+      },
+      "metrics": {
+        "fcp": null,
+        "lcp": null,
+        "cls": null,
+        "inp": null,
+        "tbt": null,
+        "speedIndex": null,
+        "ttfb": null
+      },
+      "opportunities": []
+    },
+    {
+      "site": "Foodtec Ordering 284",
+      "url": "https://cwo.test.foodtec.dev/ordering/284/",
+      "device": "desktop",
+      "fetchedAt": "2026-12-17T13:24:18.475Z",
+      "finalUrl": "about:blank",
+      "lighthouseVersion": "12.8.2",
+      "scores": {
+        "performance": null,
+        "accessibility": null,
+        "best-practices": null,
+        "seo": null
+      },
+      "metrics": {
+        "fcp": null,
+        "lcp": null,
+        "cls": null,
+        "inp": null,
+        "tbt": null,
+        "speedIndex": null,
+        "ttfb": null
+      },
+      "opportunities": []
+    },
+    {
+      "site": "Foodtec Ordering 113",
+      "url": "https://cwo.test.foodtec.dev/ordering/113/",
+      "device": "mobile",
+      "fetchedAt": "2026-12-17T13:24:18.475Z",
+      "finalUrl": "about:blank",
+      "lighthouseVersion": "12.8.2",
+      "scores": {
+        "performance": null,
+        "accessibility": null,
+        "best-practices": null,
+        "seo": null
+      },
+      "metrics": {
+        "fcp": null,
+        "lcp": null,
+        "cls": null,
+        "inp": null,
+        "tbt": null,
+        "speedIndex": null,
+        "ttfb": null
+      },
+      "opportunities": []
+    },
+    {
+      "site": "Foodtec Ordering 113",
+      "url": "https://cwo.test.foodtec.dev/ordering/113/",
+      "device": "desktop",
+      "fetchedAt": "2026-12-17T13:24:18.475Z",
+      "finalUrl": "about:blank",
+      "lighthouseVersion": "12.8.2",
+      "scores": {
+        "performance": null,
+        "accessibility": null,
+        "best-practices": null,
+        "seo": null
+      },
+      "metrics": {
+        "fcp": null,
+        "lcp": null,
+        "cls": null,
+        "inp": null,
+        "tbt": null,
+        "speedIndex": null,
+        "ttfb": null
+      },
+      "opportunities": []
+    }
+  ],
+  "errors": []
+}

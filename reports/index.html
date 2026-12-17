@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homepage Performance Monitor</title>
+<style>
+:root{color-scheme:light;--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#e6eaf0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1440px;margin:36px auto;padding:0 22px}.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}
+h1{font-size:28px;letter-spacing:-.7px;margin:0}p{color:var(--muted);margin:5px 0 0}.stamp{color:var(--muted);font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 8px #10182808}
+.kicker{font-size:12px;color:var(--muted)}.big{font-size:30px;font-weight:750;margin-top:5px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0;overflow:hidden}
+h2{font-size:17px;margin:0 0 14px} .scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:1000px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}td small{display:block;color:var(--muted);max-width:250px;overflow:hidden;text-overflow:ellipsis}
+.score{display:inline-flex;min-width:42px;justify-content:center;padding:4px 8px;border-radius:8px;font-weight:750}
+.good{background:#e8f7ee;color:#167344}.mid{background:#fff4db;color:#946200}.poor{background:#ffebeb;color:#b42318}.na{background:#eef1f5;color:#667085}
+.delta{font-size:11px;margin-top:4px}.foot{font-size:12px;color:var(--muted);margin-top:16px}
+a{color:#2458c6;text-decoration:none}a:hover{text-decoration:underline}
+@media(max-width:700px){main{margin:22px auto;padding:0 12px}.top{display:block}.stamp{margin-top:10px}.cards{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="top"><div><h1>Homepage Performance Monitor</h1><p>Three ordering homepages · Lighthouse · Mobile + Desktop</p></div>
+<div class="stamp">Latest run: 12/17/2026, 1:24:18 PM</div></div>
+<div class="cards">
+<div class="card"><div class="kicker">Websites monitored</div><div class="big">3</div></div>
+<div class="card"><div class="kicker">Device profiles</div><div class="big">2</div></div>
+<div class="card"><div class="kicker">Completed audit results</div><div class="big">0/6</div></div>
+</div>
+<section><h2>Latest Lighthouse results</h2><div class="scroll"><table><thead><tr>
+<th>Website</th><th>Device</th><th>Performance</th><th>Accessibility</th><th>Best practices</th><th>SEO</th><th>LCP</th><th>CLS</th><th>INP</th><th>TBT</th>
+</tr></thead><tbody><tr>
+      <td><strong>Foodtec Ordering 47284</strong><small>https://cwo.test.foodtec.dev/ordering/47284/menu</small></td>
+      <td>mobile</td>
+      <td><span class="score na">—</span> <small class="delta">— vs previous</small></td>
+      <td><span class="score na">—</span></td>
+      <td><span class="score na">—</span></td>
+      <td><span class="score na">—</span></td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+    </tr><tr>
+      <td><strong>Foodtec Ordering 47284</strong><small>https://cwo.test.foodtec.dev/ordering/47284/menu</small></td>
+      <td>desktop</td>
+      <td><span class="score na">—</span> <small class="delta">— vs previous</small></td>
+      <td><span class="score na">—</span></td>
+      <td><span class="score na">—</span></td>
+      <td><span class="score na">—</span></td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+    </tr><tr>
+      <td><strong>Foodtec Ordering 284</strong><small>https://cwo.test.foodtec.dev/ordering/284/</small></td>
+      <td>mobile</td>
+      <td><span class="score na">—</span> <small class="delta">— vs previous</small></td>
+      <td><span class="score na">—</span></td>
+      <td><span class="score na">—</span></td>
+      <td><span class="score na">—</span></td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+    </tr><tr>
+      <td><strong>Foodtec Ordering 284</strong><small>https://cwo.test.foodtec.dev/ordering/284/</small></td>
+      <td>desktop</td>
+      <td><span class="score na">—</span> <small class="delta">— vs previous</small></td>
+      <td><span class="score na">—</span></td>
+      <td><span class="score na">—</span></td>
+      <td><span class="score na">—</span></td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+    </tr><tr>
+      <td><strong>Foodtec Ordering 113</strong><small>https://cwo.test.foodtec.dev/ordering/113/</small></td>
+      <td>mobile</td>
+      <td><span class="score na">—</span> <small class="delta">— vs previous</small></td>
+      <td><span class="score na">—</span></td>
+      <td><span class="score na">—</span></td>
+      <td><span class="score na">—</span></td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+    </tr><tr>
+      <td><strong>Foodtec Ordering 113</strong><small>https://cwo.test.foodtec.dev/ordering/113/</small></td>
+      <td>desktop</td>
+      <td><span class="score na">—</span> <small class="delta">— vs previous</small></td>
+      <td><span class="score na">—</span></td>
+      <td><span class="score na">—</span></td>
+      <td><span class="score na">—</span></td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+    </tr></tbody></table></div>
+<div class="foot">Scores are Lighthouse lab results. INP may be unavailable in a lab run; use field data / CrUX where available for real-user INP.</div></section>
+<section><h2>Run history</h2><div class="scroll"><table><thead><tr><th>Run date</th><th>Audits</th><th>Average mobile performance</th><th>Raw data</th></tr></thead><tbody><tr><td>12/17/2026, 1:24:18 PM</td><td>6</td><td><span class="score na">—</span></td><td><a href="history/2026-12-17T13-24-18-475Z/report.json">JSON</a></td></tr></tbody></table></div></section>
+<div class="foot">Generated automatically. Lighthouse results vary with network, server load, cache state and test environment. Compare trends across runs rather than treating one score as absolute.</div>
+</main></body></html>
