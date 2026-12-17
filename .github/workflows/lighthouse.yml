@@ -29,12 +29,14 @@ jobs:
         run: npm install
 
       - name: Install Chrome
-        run: npx --yes @puppeteer/browsers install chrome@stable
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y google-chrome-stable
 
       - name: Run Lighthouse monitoring
         run: npm run monitor
         env:
-          CHROME_PATH: ${{ runner.temp }}/chrome/linux-*/chrome-linux64/chrome
+          CHROME_PATH: /usr/bin/google-chrome
 
       - name: Commit reports and dashboard
         run: |
