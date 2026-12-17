@@ -1,8 +1,7 @@
+
 name: Homepage Lighthouse Monitoring
 
 on:
-  # GitHub cron is calendar-based, not a true 14-day interval.
-  # This runs on the 1st and 15th; adjust if your team prefers another cadence.
   schedule:
     - cron: "15 7 1,15 * *"
   workflow_dispatch:
@@ -14,6 +13,7 @@ jobs:
   lighthouse:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,11 +28,13 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
+      - name: Install Chrome
+        run: npx --yes @puppeteer/browsers install chrome@stable
 
       - name: Run Lighthouse monitoring
         run: npm run monitor
+        env:
+          CHROME_PATH: ${{ runner.temp }}/chrome/linux-*/chrome-linux64/chrome
 
       - name: Commit reports and dashboard
         run: |
