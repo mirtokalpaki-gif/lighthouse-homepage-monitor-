@@ -1,0 +1,20 @@
+{
+  "sites": [
+    {
+      "name": "Foodtec Ordering 47284",
+      "url": "https://cwo.test.foodtec.dev/ordering/47284/menu"
+    },
+    {
+      "name": "Foodtec Ordering 284",
+      "url": "https://cwo.test.foodtec.dev/ordering/284/"
+    },
+    {
+      "name": "Foodtec Ordering 113",
+      "url": "https://cwo.test.foodtec.dev/ordering/113/"
+    }
+  ],
+  "runs": ["mobile", "desktop"],
+  "lighthouseCategories": ["performance", "accessibility", "best-practices", "seo"],
+  "navigationTimeoutMs": 60000,
+  "settleMs": 2500
+}

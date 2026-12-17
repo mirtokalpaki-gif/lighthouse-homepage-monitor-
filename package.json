@@ -1,0 +1,16 @@
+{
+  "name": "lighthouse-homepage-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Biweekly Lighthouse monitoring for three homepages using Playwright and Lighthouse.",
+  "type": "module",
+  "scripts": {
+    "monitor": "node src/monitor.js",
+    "dashboard": "node src/build-dashboard.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "lighthouse": "^12.8.2",
+    "playwright": "^1.57.0"
+  }
+}
