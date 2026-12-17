@@ -1,6 +1,6 @@
 {
-  "runId": "2026-12-17T13-24-18-475Z",
-  "generatedAt": "2026-12-17T13:24:18.475Z",
+  "runId": "2026-12-17T13-59-16-486Z",
+  "generatedAt": "2026-12-17T13:59:16.486Z",
   "sites": [
     {
       "name": "Foodtec Ordering 47284",
@@ -20,8 +20,19 @@
       "site": "Foodtec Ordering 47284",
       "url": "https://cwo.test.foodtec.dev/ordering/47284/menu",
       "device": "mobile",
-      "fetchedAt": "2026-12-17T13:24:18.475Z",
+      "fetchedAt": "2026-12-17T13:59:16.486Z",
+      "requestedUrl": "https://cwo.test.foodtec.dev/ordering/47284/menu",
       "finalUrl": "about:blank",
+      "mainDocumentUrl": "https://cwo.test.foodtec.dev/ordering/47284/menu",
+      "runtimeError": {
+        "code": "NO_FCP",
+        "message": "The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)",
+        "errorStack": "LighthouseError: NO_FCP\n    at Timeout.<anonymous> (file:///home/runner/work/lighthouse-homepage-monitor-/lighthouse-homepage-monitor-/node_modules/lighthouse/core/gather/driver/wait-for-condition.js:85:14)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)",
+        "artifactKey": "PageLoadError"
+      },
+      "runWarnings": [
+        "The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)"
+      ],
       "lighthouseVersion": "12.8.2",
       "scores": {
         "performance": null,
@@ -44,8 +55,19 @@
       "site": "Foodtec Ordering 47284",
       "url": "https://cwo.test.foodtec.dev/ordering/47284/menu",
       "device": "desktop",
-      "fetchedAt": "2026-12-17T13:24:18.475Z",
+      "fetchedAt": "2026-12-17T13:59:16.486Z",
+      "requestedUrl": "https://cwo.test.foodtec.dev/ordering/47284/menu",
       "finalUrl": "about:blank",
+      "mainDocumentUrl": "https://cwo.test.foodtec.dev/ordering/47284/menu",
+      "runtimeError": {
+        "code": "NO_FCP",
+        "message": "The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)",
+        "errorStack": "LighthouseError: NO_FCP\n    at Timeout.<anonymous> (file:///home/runner/work/lighthouse-homepage-monitor-/lighthouse-homepage-monitor-/node_modules/lighthouse/core/gather/driver/wait-for-condition.js:85:14)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)",
+        "artifactKey": "PageLoadError"
+      },
+      "runWarnings": [
+        "The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)"
+      ],
       "lighthouseVersion": "12.8.2",
       "scores": {
         "performance": null,
@@ -68,8 +90,19 @@
       "site": "Foodtec Ordering 284",
       "url": "https://cwo.test.foodtec.dev/ordering/284/",
       "device": "mobile",
-      "fetchedAt": "2026-12-17T13:24:18.475Z",
+      "fetchedAt": "2026-12-17T13:59:16.486Z",
+      "requestedUrl": "https://cwo.test.foodtec.dev/ordering/284/",
       "finalUrl": "about:blank",
+      "mainDocumentUrl": "https://cwo.test.foodtec.dev/ordering/284/",
+      "runtimeError": {
+        "code": "NO_FCP",
+        "message": "The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)",
+        "errorStack": "LighthouseError: NO_FCP\n    at Timeout.<anonymous> (file:///home/runner/work/lighthouse-homepage-monitor-/lighthouse-homepage-monitor-/node_modules/lighthouse/core/gather/driver/wait-for-condition.js:85:14)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)",
+        "artifactKey": "PageLoadError"
+      },
+      "runWarnings": [
+        "The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)"
+      ],
       "lighthouseVersion": "12.8.2",
       "scores": {
         "performance": null,
@@ -92,8 +125,19 @@
       "site": "Foodtec Ordering 284",
       "url": "https://cwo.test.foodtec.dev/ordering/284/",
       "device": "desktop",
-      "fetchedAt": "2026-12-17T13:24:18.475Z",
+      "fetchedAt": "2026-12-17T13:59:16.486Z",
+      "requestedUrl": "https://cwo.test.foodtec.dev/ordering/284/",
       "finalUrl": "about:blank",
+      "mainDocumentUrl": "https://cwo.test.foodtec.dev/ordering/284/",
+      "runtimeError": {
+        "code": "NO_FCP",
+        "message": "The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)",
+        "errorStack": "LighthouseError: NO_FCP\n    at Timeout.<anonymous> (file:///home/runner/work/lighthouse-homepage-monitor-/lighthouse-homepage-monitor-/node_modules/lighthouse/core/gather/driver/wait-for-condition.js:85:14)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)",
+        "artifactKey": "PageLoadError"
+      },
+      "runWarnings": [
+        "The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)"
+      ],
       "lighthouseVersion": "12.8.2",
       "scores": {
         "performance": null,
@@ -116,8 +160,19 @@
       "site": "Foodtec Ordering 113",
       "url": "https://cwo.test.foodtec.dev/ordering/113/",
       "device": "mobile",
-      "fetchedAt": "2026-12-17T13:24:18.475Z",
+      "fetchedAt": "2026-12-17T13:59:16.486Z",
+      "requestedUrl": "https://cwo.test.foodtec.dev/ordering/113/",
       "finalUrl": "about:blank",
+      "mainDocumentUrl": "https://cwo.test.foodtec.dev/ordering/113/",
+      "runtimeError": {
+        "code": "NO_FCP",
+        "message": "The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)",
+        "errorStack": "LighthouseError: NO_FCP\n    at Timeout.<anonymous> (file:///home/runner/work/lighthouse-homepage-monitor-/lighthouse-homepage-monitor-/node_modules/lighthouse/core/gather/driver/wait-for-condition.js:85:14)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)",
+        "artifactKey": "PageLoadError"
+      },
+      "runWarnings": [
+        "The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)"
+      ],
       "lighthouseVersion": "12.8.2",
       "scores": {
         "performance": null,
@@ -140,8 +195,19 @@
       "site": "Foodtec Ordering 113",
       "url": "https://cwo.test.foodtec.dev/ordering/113/",
       "device": "desktop",
-      "fetchedAt": "2026-12-17T13:24:18.475Z",
+      "fetchedAt": "2026-12-17T13:59:16.486Z",
+      "requestedUrl": "https://cwo.test.foodtec.dev/ordering/113/",
       "finalUrl": "about:blank",
+      "mainDocumentUrl": "https://cwo.test.foodtec.dev/ordering/113/",
+      "runtimeError": {
+        "code": "NO_FCP",
+        "message": "The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)",
+        "errorStack": "LighthouseError: NO_FCP\n    at Timeout.<anonymous> (file:///home/runner/work/lighthouse-homepage-monitor-/lighthouse-homepage-monitor-/node_modules/lighthouse/core/gather/driver/wait-for-condition.js:85:14)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)",
+        "artifactKey": "PageLoadError"
+      },
+      "runWarnings": [
+        "The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)"
+      ],
       "lighthouseVersion": "12.8.2",
       "scores": {
         "performance": null,
