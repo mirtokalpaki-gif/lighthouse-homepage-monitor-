@@ -123,8 +123,7 @@ for (const site of config.sites) {
 
     } finally {
       if (chrome) {
-        await chrome.kill().catch(() => {});
-      }
+         await chrome.kill();      }
     }
   }
 }
