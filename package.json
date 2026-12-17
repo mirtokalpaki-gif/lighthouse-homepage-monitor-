@@ -1,47 +1,18 @@
-
-name: Homepage Lighthouse Monitoring
-
-on:
-  schedule:
-    - cron: "15 7 1,15 * *"
-  workflow_dispatch:
-
-permissions:
-  contents: write
-
-jobs:
-  lighthouse:
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: main
-
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Install Chrome
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y google-chrome-stable
-
-      - name: Run Lighthouse monitoring
-        run: npm run monitor
-        env:
-          CHROME_PATH: /usr/bin/google-chrome
-
-      - name: Commit reports and dashboard
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/
-          git diff --cached --quiet || git commit -m "chore: update Lighthouse monitoring report"
-          git push
+{
+  "name": "lighthouse-homepage-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Biweekly Lighthouse monitoring for three websites.",
+  "type": "module",
+  "scripts": {
+    "monitor": "node src/monitor.js",
+    "dashboard": "node src/build-dashboard.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "lighthouse": "^12.8.2",
+    "chrome-launcher": "^1.0.0"
+  }
+}
