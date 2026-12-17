@@ -2,19 +2,16 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import lighthouse from "lighthouse";
+import * as chromeLauncher from "chrome-launcher";
 import { buildDashboard } from "./dashboard-lib.js";
 
 const ROOT = process.cwd();
-
 const config = JSON.parse(
   await fs.readFile(path.join(ROOT, "config.json"), "utf8")
 );
 
 const timestamp = new Date();
-const runId = timestamp.toISOString()
-  .replaceAll(":", "-")
-  .replaceAll(".", "-");
-
+const runId = timestamp.toISOString().replaceAll(":", "-").replaceAll(".", "-");
 const runDir = path.join(ROOT, "reports", "history", runId);
 
 await fs.mkdir(runDir, { recursive: true });
@@ -23,18 +20,23 @@ const results = [];
 const errors = [];
 
 for (const site of config.sites) {
-  console.log(`\n================================`);
-  console.log(`Website: ${site.name}`);
-  console.log(`URL: ${site.url}`);
-  console.log(`================================`);
-
   for (const device of config.runs) {
-    console.log(`Starting Lighthouse: ${site.name} - ${device}`);
+    let chrome;
 
     try {
       const isMobile = device === "mobile";
 
+      chrome = await chromeLauncher.launch({
+        chromePath: process.env.CHROME_PATH || undefined,
+        chromeFlags: [
+          "--headless",
+          "--no-sandbox",
+          "--disable-dev-shm-usage"
+        ]
+      });
+
       const options = {
+        port: chrome.port,
         output: "json",
         logLevel: "error",
         onlyCategories: config.lighthouseCategories,
@@ -48,30 +50,17 @@ for (const site of config.sites) {
         }
       };
 
-      // Lighthouse launches and manages its own Chrome instance.
-const audit = await lighthouse(site.url, {
-  ...options,
-  port: undefined,
-  chromePath: process.env.CHROME_PATH
-});
-      if (!audit || !audit.lhr) {
-        throw new Error("Lighthouse returned no report.");
-      }
-
+      const audit = await lighthouse(site.url, options);
       const lhr = audit.lhr;
       const audits = lhr.audits;
 
-      const result = {
+      results.push({
         site: site.name,
         url: site.url,
         device,
-        availability: {
-          ok: true
-        },
         fetchedAt: timestamp.toISOString(),
         finalUrl: lhr.finalDisplayedUrl || site.url,
         lighthouseVersion: lhr.lighthouseVersion,
-
         scores: Object.fromEntries(
           config.lighthouseCategories.map(category => [
             category,
@@ -80,7 +69,6 @@ const audit = await lighthouse(site.url, {
               : Math.round(lhr.categories[category].score * 100)
           ])
         ),
-
         metrics: {
           fcp: audits["first-contentful-paint"]?.numericValue ?? null,
           lcp: audits["largest-contentful-paint"]?.numericValue ?? null,
@@ -90,18 +78,15 @@ const audit = await lighthouse(site.url, {
           speedIndex: audits["speed-index"]?.numericValue ?? null,
           ttfb: audits["server-response-time"]?.numericValue ?? null
         },
-
         opportunities: Object.values(audits)
-          .filter(
-            a =>
-              a.details?.type === "opportunity" &&
-              a.score !== null &&
-              a.score < 1
+          .filter(a =>
+            a.details?.type === "opportunity" &&
+            a.score !== null &&
+            a.score < 1
           )
-          .sort(
-            (a, b) =>
-              (b.details?.overallSavingsMs || 0) -
-              (a.details?.overallSavingsMs || 0)
+          .sort((a, b) =>
+            (b.details?.overallSavingsMs || 0) -
+            (a.details?.overallSavingsMs || 0)
           )
           .slice(0, 5)
           .map(a => ({
@@ -109,22 +94,12 @@ const audit = await lighthouse(site.url, {
             displayValue: a.displayValue || "",
             savingsMs: a.details?.overallSavingsMs ?? 0
           }))
-      };
+      });
 
-      results.push(result);
-
-      console.log(
-        `Completed: ${site.name} - ${device} | Performance: ${
-          result.scores.performance ?? "N/A"
-        }`
-      );
+      console.log(`Completed: ${site.name} (${device})`);
 
     } catch (error) {
       const message = String(error.message || error);
-
-      console.error(
-        `FAILED: ${site.name} - ${device}: ${message}`
-      );
 
       errors.push({
         site: site.name,
@@ -138,14 +113,18 @@ const audit = await lighthouse(site.url, {
         url: site.url,
         device,
         fetchedAt: timestamp.toISOString(),
-        availability: {
-          ok: false
-        },
         error: message,
         scores: {},
         metrics: {},
         opportunities: []
       });
+
+      console.error(`Failed: ${site.name} (${device}): ${message}`);
+
+    } finally {
+      if (chrome) {
+        await chrome.kill().catch(() => {});
+      }
     }
   }
 }
@@ -170,13 +149,9 @@ await fs.writeFile(
 
 await buildDashboard(ROOT);
 
-console.log("\n================================");
-console.log("MONITORING COMPLETE");
-console.log(`Successful audits: ${results.filter(r => !r.error).length}/6`);
-console.log(`Failed audits: ${errors.length}`);
-console.log("HTML dashboard generated.");
-console.log("================================");
+console.log("Monitoring finished.");
+console.log(`Report saved in reports/history/${runId}/report.json`);
 
 if (errors.length) {
-  console.warn("Some checks failed. See report.errors.");
+  console.warn(`${errors.length} check(s) failed. See report.errors.`);
 }
