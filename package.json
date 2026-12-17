@@ -14,5 +14,6 @@
   },
   "dependencies": {
     "lighthouse": "^12.8.2"
+     "chrome-launcher": "^1.0.0"
   }
 }
