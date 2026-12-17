@@ -32,7 +32,18 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y google-chrome-stable
-
+      - name: Check target website access
+        run: |
+          for url in \
+            "https://cwo.test.foodtec.dev/ordering/47284/menu" \
+            "https://cwo.test.foodtec.dev/ordering/284/" \
+            "https://cwo.test.foodtec.dev/ordering/113/"; do
+            echo "Checking: $url"
+            curl -L -sS -o /dev/null \
+              --max-time 30 \
+              -w "HTTP status: %{http_code}\nFinal URL: %{url_effective}\n" \
+              "$url" || echo "Request failed"
+          done
       - name: Run Lighthouse monitoring
         run: npm run monitor
         env:
